@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "catalog_version": 4,
-  "worker_count": 22,
+  "catalog_version": 5,
+  "worker_count": 23,
   "history_root": "docs/genie",
   "skills": [
     {
@@ -210,6 +210,19 @@
       "required_by_default": false,
       "freshness": "commit",
       "depends_on": ["genie-review", "genie-mobile-qa-only"],
+      "invalidated_by": ["**"]
+    },
+    {
+      "id": "genie-change-report",
+      "history_dir": "change-report",
+      "stage": "변경 리포트",
+      "order": 115,
+      "tracks": ["core"],
+      "description": "커밋 예정 변경, 커밋과 PR의 배경·변경 내용·영향 기능을 HTML로 정리한다.",
+      "cadence": "커밋 전후 또는 PR 생성 전후에 요청 시",
+      "required_by_default": false,
+      "freshness": "commit",
+      "depends_on": [],
       "invalidated_by": ["**"]
     },
     {
