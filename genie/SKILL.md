@@ -75,6 +75,7 @@ python GENIE_ROOT/scripts/genie.py history --project PROJECT_ROOT --skill spec
 - 신규 프로젝트: 발견 → 명세 → 제품·기술·디자인 검토
 - 일반 기능: 명세 → 필요한 계획 검토 → 구현 → review → QA
 - 버그: investigate → 수정 → review → 회귀 QA
+- 웹 화면 설계·구현 또는 AI 느낌 개선 요청: frontend-design → 구현 후 필요 시 qa-only
 - 모바일 기능: 모바일 어댑터 확인 → mobile-design-review(필요 시) → mobile-qa-only → mobile-qa(수정 요청 시)
 - 모바일·웹·백엔드 연동: 영역별 검증 → cross-surface-qa
 - 보안 민감 변경: plan-eng-review와 cso를 포함

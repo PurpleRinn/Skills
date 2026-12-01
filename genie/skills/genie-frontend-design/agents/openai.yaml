@@ -1,0 +1,4 @@
+interface:
+  display_name: "지니 프론트엔드 디자인"
+  short_description: "제품에 맞는 웹 화면을 설계하고 구현 결과와 UI 문구를 검증합니다"
+  default_prompt: "$genie-frontend-design으로 초대 화면을 구현하고 만료 상태와 모바일 화면을 확인해줘."
