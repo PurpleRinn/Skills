@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "catalog_version": 3,
-  "worker_count": 21,
+  "catalog_version": 4,
+  "worker_count": 22,
   "history_root": "docs/genie",
   "skills": [
     {
@@ -68,6 +68,19 @@
       "freshness": "paths",
       "depends_on": ["genie-spec"],
       "invalidated_by": ["src/**", "app/**", "components/**", "styles/**", "public/**"]
+    },
+    {
+      "id": "genie-frontend-design",
+      "history_dir": "frontend-design",
+      "stage": "웹 화면 디자인·구현",
+      "order": 52,
+      "tracks": ["web"],
+      "description": "웹 화면을 제품 맥락에 맞게 설계·구현하고 시각적 위계와 문구를 검증한다.",
+      "cadence": "웹 화면 신설·개선 시",
+      "required_by_default": false,
+      "freshness": "paths",
+      "depends_on": ["genie-plan-design-review"],
+      "invalidated_by": ["src/**", "app/**", "components/**", "styles/**", "public/**", "*.html", "*.css"]
     },
     {
       "id": "genie-mobile-design-review",
