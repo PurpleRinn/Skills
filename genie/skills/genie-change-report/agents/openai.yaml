@@ -1,0 +1,4 @@
+interface:
+  display_name: "지니 변경 리포트"
+  short_description: "커밋과 PR의 변경 배경, 영향 기능을 HTML로 정리합니다"
+  default_prompt: "$genie-change-report로 이번 커밋의 변경 내용과 영향받는 기능을 HTML로 정리해줘."

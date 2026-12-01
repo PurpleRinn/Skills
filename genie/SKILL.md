@@ -68,6 +68,11 @@ python GENIE_ROOT/scripts/genie.py history --project PROJECT_ROOT --skill spec
 
 상태표에는 단계, 스킬, 역할, 마지막 실행일, 실행 결과, 유효성, 대상 기능을 표시하라. 날짜만으로 완료를 판단하지 말고 커밋과 관련 경로 변경을 사용해 `current`, `stale`, `never-run`을 구분하라.
 
+### 변경 리포트와 PR
+
+- “이번 커밋 할 내용 정리”, “이번 커밋 변경 내용 뽑아줘”, “PR 전에 변경점 확인”, 특정 PR을 정리해 달라는 요청은 `genie-change-report`로 보낸다. 대상 범위를 선택해 변경 배경과 영향받는 기능을 로컬 HTML로 전달한다.
+- PR 생성·갱신을 요청받으면 `genie-ship`의 리포트 첨부 승인 절차를 적용한다. 승인한 경우 `genie-change-report`로 `pr_report/`의 HTML을 준비해 게시하고 PR 본문에 링크를 추가한다.
+
 ### 다음 단계 추천
 
 현재 요청의 범위와 manifest 조건을 함께 고려하라.
@@ -79,6 +84,7 @@ python GENIE_ROOT/scripts/genie.py history --project PROJECT_ROOT --skill spec
 - 모바일 기능: 모바일 어댑터 확인 → mobile-design-review(필요 시) → mobile-qa-only → mobile-qa(수정 요청 시)
 - 모바일·웹·백엔드 연동: 영역별 검증 → cross-surface-qa
 - 보안 민감 변경: plan-eng-review와 cso를 포함
+- 커밋 전후 또는 PR 전후에 변경 배경·영향 확인: 요청 시 change-report → PR 게시를 함께 요청한 경우 ship
 - 배포 후보: review와 QA 결과를 확인한 뒤 ship
 - 웹 배포 환경 확정 후: project-deploy → canary → 필요 시 benchmark → document-release
 - 모바일 출시: mobile-qa-only → ship → mobile-release → mobile-canary → document-release

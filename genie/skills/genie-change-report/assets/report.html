@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f5f0; color: #172f29; font: 16px/1.65 system-ui, sans-serif; overflow-wrap: anywhere; }
+    main { max-width: 960px; margin: auto; padding: 40px 24px; }
+    header { padding: 26px; color: #fff; background: #173c34; border-radius: 12px; }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+    h2 { margin: 0 0 10px; font-size: 21px; }
+    p { margin: 0; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 14px; margin: 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    section { margin-top: 18px; padding: 22px; border: 1px solid #d2dbd3; border-radius: 10px; background: #fff; }
+    .prose { white-space: pre-line; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid #dbe2da; }
+    th { background: #edf2ed; }
+    th:first-child { width: 22%; }
+    @media (max-width: 530px) {
+      main { padding: 18px 12px; }
+      header, section { padding: 15px; }
+      th, td { padding: 6px; font-size: 14px; }
+    }
+    @media print {
+      body, header, section { background: #fff; color: #172f29; }
+      main { padding: 0; }
+      header { padding: 0 0 12px; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{TITLE}}</h1>
+      <dl>
+        <dt>저장소</dt><dd>{{REPOSITORY}}</dd>
+        <dt>분석 범위</dt><dd>{{SCOPE}}</dd>
+        <dt>비교 기준</dt><dd>{{BASE}}</dd>
+        <dt>변경 대상</dt><dd>{{HEAD}}</dd>
+      </dl>
+    </header>
+    <section>
+      <h2>변경 요약</h2>
+      <p class="prose">{{SUMMARY}}</p>
+    </section>
+    <section>
+      <h2>변경 배경</h2>
+      <p class="prose">{{CONTEXT}}</p>
+    </section>
+    <section>
+      <h2>무엇이 달라졌나</h2>
+      <table aria-label="주요 변경">
+        <thead><tr><th scope="col">영역</th><th scope="col">변경 전후</th><th scope="col">근거</th></tr></thead>
+        <tbody>{{CHANGE_ROWS}}</tbody>
+      </table>
+    </section>
+    <section>
+      <h2>영향받는 기능</h2>
+      <table aria-label="영향받는 기능">
+        <thead><tr><th scope="col">기능</th><th scope="col">사용자·운영 영향</th><th scope="col">근거와 확인 상태</th></tr></thead>
+        <tbody>{{IMPACT_ROWS}}</tbody>
+      </table>
+    </section>
+    <section>
+      <h2>검증 결과와 남은 확인</h2>
+      <p class="prose">{{VERIFICATION}}</p>
+    </section>
+  </main>
+</body>
+</html>
